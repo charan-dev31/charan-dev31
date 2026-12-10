@@ -1,11 +1,967 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-    <title>YCT - GitHub Page</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Charan | Developer Portfolio</title>
+<meta name="description" content="Charan - Computer Science and Engineering student at VIT-AP University. Explore my skills, education and projects.">
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root {
+    --bg: #f8fafc;
+    --white: #ffffff;
+    --navy: #102a43;
+    --green: #167d65;
+    --green-light: #e8f5f0;
+    --text: #263746;
+    --muted: #718096;
+    --border: #e5eaf0;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Inter', sans-serif;
+    line-height: 1.7;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+.container {
+    width: 88%;
+    max-width: 1120px;
+    margin: auto;
+}
+
+/* NAVIGATION */
+
+header {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    background: rgba(255,255,255,.95);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+    z-index: 100;
+}
+
+nav {
+    height: 76px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-family: 'Space Grotesk';
+    font-size: 25px;
+    font-weight: 700;
+    color: var(--navy);
+}
+
+.logo span {
+    color: var(--green);
+}
+
+.nav-links {
+    display: flex;
+    gap: 28px;
+    list-style: none;
+}
+
+.nav-links a {
+    color: var(--muted);
+    font-size: 13px;
+    font-weight: 600;
+    transition: .2s;
+}
+
+.nav-links a:hover {
+    color: var(--green);
+}
+
+/* HERO */
+
+.hero {
+    min-height: 720px;
+    padding: 160px 0 100px;
+    display: flex;
+    align-items: center;
+    background: linear-gradient(120deg,#f8fafc,#edf5f2);
+}
+
+.hero-grid {
+    display: grid;
+    grid-template-columns: 1.4fr .8fr;
+    align-items: center;
+    gap: 65px;
+}
+
+.eyebrow {
+    color: var(--green);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+.hero h1 {
+    font-family: 'Space Grotesk';
+    font-size: clamp(45px,6vw,72px);
+    line-height: 1.15;
+    color: var(--navy);
+    margin: 22px 0;
+}
+
+.hero h1 span {
+    color: var(--green);
+}
+
+.hero-description {
+    max-width: 590px;
+    color: var(--muted);
+    font-size: 15px;
+    margin-bottom: 30px;
+}
+
+.buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 13px;
+}
+
+.btn {
+    display: inline-block;
+    padding: 12px 23px;
+    border-radius: 6px;
+    font-size: 13px;
+    font-weight: 600;
+    transition: .25s;
+}
+
+.btn-primary {
+    background: var(--green);
+    color: white;
+}
+
+.btn-primary:hover {
+    background: #11634f;
+    transform: translateY(-3px);
+}
+
+.btn-outline {
+    border: 1px solid #cbd5df;
+    color: var(--navy);
+}
+
+.btn-outline:hover {
+    border-color: var(--green);
+    color: var(--green);
+}
+
+.profile {
+    background: white;
+    padding: 35px;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    text-align: center;
+    box-shadow: 0 15px 45px rgba(16,42,67,.07);
+}
+
+.avatar {
+    width: 115px;
+    height: 115px;
+    border-radius: 50%;
+    background: var(--green-light);
+    color: var(--green);
+    display: grid;
+    place-items: center;
+    margin: auto auto 20px;
+    font-family: 'Space Grotesk';
+    font-size: 43px;
+    font-weight: 700;
+}
+
+.profile h2 {
+    color: var(--navy);
+    font-family: 'Space Grotesk';
+    font-size: 24px;
+}
+
+.profile p {
+    color: var(--muted);
+    font-size: 13px;
+    margin-top: 5px;
+}
+
+.profile-label {
+    display: inline-block;
+    background: var(--green-light);
+    color: var(--green);
+    padding: 6px 12px;
+    border-radius: 30px;
+    font-size: 11px;
+    margin-top: 20px;
+}
+
+/* GENERAL SECTIONS */
+
+section {
+    padding: 95px 0;
+}
+
+.section-heading {
+    margin-bottom: 38px;
+}
+
+.section-heading span {
+    color: var(--green);
+    font-size: 11px;
+    letter-spacing: 2px;
+    font-weight: 700;
+}
+
+.section-heading h2 {
+    font-family: 'Space Grotesk';
+    font-size: 36px;
+    color: var(--navy);
+    margin: 7px 0;
+}
+
+.section-heading p {
+    font-size: 14px;
+    color: var(--muted);
+}
+
+.alternate {
+    background: white;
+}
+
+/* ABOUT */
+
+.about-grid {
+    display: grid;
+    grid-template-columns: 1.3fr .7fr;
+    gap: 35px;
+}
+
+.about-text {
+    color: var(--muted);
+    font-size: 14px;
+}
+
+.about-text p {
+    margin-bottom: 17px;
+}
+
+.facts {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+}
+
+.fact {
+    padding: 19px;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+}
+
+.fact small {
+    display: block;
+    color: var(--muted);
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.fact strong {
+    display: block;
+    color: var(--navy);
+    font-size: 15px;
+    margin-top: 5px;
+}
+
+/* SKILLS */
+
+.skills-grid {
+    display: grid;
+    grid-template-columns: repeat(4,1fr);
+    gap: 17px;
+}
+
+.skill {
+    background: white;
+    border: 1px solid var(--border);
+    padding: 24px;
+    border-radius: 9px;
+    transition: .25s;
+}
+
+.skill:hover {
+    border-color: var(--green);
+    transform: translateY(-4px);
+}
+
+.skill-icon {
+    font-family: 'Space Grotesk';
+    font-size: 25px;
+    font-weight: 700;
+    color: var(--green);
+    margin-bottom: 10px;
+}
+
+.skill h3 {
+    color: var(--navy);
+    font-size: 15px;
+}
+
+.skill p {
+    color: var(--muted);
+    font-size: 11px;
+    margin-top: 5px;
+}
+
+/* EDUCATION */
+
+.education-card {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--green);
+    padding: 30px;
+    border-radius: 8px;
+}
+
+.education-card h3 {
+    color: var(--navy);
+    font-size: 19px;
+}
+
+.education-card .university {
+    color: var(--green);
+    font-size: 14px;
+    font-weight: 600;
+    margin: 7px 0;
+}
+
+.education-card p {
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.education-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+.education-tags span {
+    padding: 6px 12px;
+    background: var(--green-light);
+    color: var(--green);
+    font-size: 11px;
+    border-radius: 5px;
+}
+
+/* PROJECTS */
+
+.projects-grid {
+    display: grid;
+    grid-template-columns: repeat(2,1fr);
+    gap: 20px;
+}
+
+.project {
+    background: white;
+    padding: 28px;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    transition: .25s;
+}
+
+.project:hover {
+    transform: translateY(-4px);
+    border-color: var(--green);
+    box-shadow: 0 12px 30px rgba(16,42,67,.06);
+}
+
+.project-number {
+    color: var(--green);
+    font-weight: 700;
+    font-size: 11px;
+    letter-spacing: 1px;
+}
+
+.project h3 {
+    font-family: 'Space Grotesk';
+    color: var(--navy);
+    font-size: 19px;
+    line-height: 1.4;
+    margin: 15px 0 12px;
+}
+
+.project p {
+    color: var(--muted);
+    font-size: 13px;
+    margin-bottom: 20px;
+}
+
+.tech {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+}
+
+.tech span {
+    background: var(--green-light);
+    color: var(--green);
+    padding: 5px 10px;
+    border-radius: 4px;
+    font-size: 10px;
+    font-weight: 600;
+}
+
+/* INTERESTS */
+
+.interests {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.interest {
+    border: 1px solid var(--border);
+    padding: 12px 18px;
+    background: white;
+    border-radius: 6px;
+    font-size: 13px;
+    color: var(--navy);
+}
+
+/* CONTACT */
+
+.contact-box {
+    text-align: center;
+    padding: 60px 25px;
+    background: var(--navy);
+    border-radius: 12px;
+    color: white;
+}
+
+.contact-box h2 {
+    font-family: 'Space Grotesk';
+    font-size: 35px;
+    margin-bottom: 12px;
+}
+
+.contact-box p {
+    color: #c4d0dc;
+    font-size: 14px;
+    margin-bottom: 25px;
+}
+
+.contact-box .btn {
+    background: var(--green);
+    color: white;
+}
+
+.contact-box .btn:hover {
+    background: #21977a;
+}
+
+/* FOOTER */
+
+footer {
+    padding: 25px 0;
+    text-align: center;
+    border-top: 1px solid var(--border);
+    color: var(--muted);
+    font-size: 12px;
+}
+
+/* SCROLL ANIMATION */
+
+.reveal {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: .7s;
+}
+
+.reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* MOBILE */
+
+@media(max-width:800px) {
+    .hero-grid, .about-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .profile {
+        max-width: 380px;
+        margin: auto;
+    }
+
+    .skills-grid {
+        grid-template-columns: repeat(2,1fr);
+    }
+
+    .projects-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .nav-links {
+        gap: 12px;
+    }
+
+    .nav-links a {
+        font-size: 10px;
+    }
+}
+
+@media(max-width:480px) {
+    .container {
+        width: 92%;
+    }
+
+    nav {
+        height: auto;
+        padding: 12px 0;
+    }
+
+    nav .container {
+        flex-wrap: wrap;
+        gap: 10px;
+    }
+
+    .nav-links {
+        width: 100%;
+        justify-content: space-between;
+    }
+
+    .nav-links a {
+        font-size: 9px;
+    }
+
+    .hero {
+        padding-top: 150px;
+    }
+
+    .skills-grid {
+        gap: 10px;
+    }
+
+    .skill {
+        padding: 16px;
+    }
+
+    section {
+        padding: 70px 0;
+    }
+
+    .section-heading h2 {
+        font-size: 30px;
+    }
+}
+
+@media(prefers-reduced-motion:reduce) {
+    *, *::before, *::after {
+        scroll-behavior: auto !important;
+        transition: none !important;
+    }
+}
+</style>
 </head>
+
 <body>
-    <h1>YCT</h1>
-    <p>Welcome to my GitHub Page!</p>
-    <p>This website is deployed using GitHub Pages.</p>
+
+<!-- NAVBAR -->
+<header>
+<nav class="container">
+    <a href="#home" class="logo">CHARAN<span>.</span></a>
+
+    <ul class="nav-links">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#education">Education</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#contact">Contact</a></li>
+    </ul>
+</nav>
+</header>
+
+<!-- HERO -->
+<section class="hero" id="home">
+<div class="container hero-grid">
+
+<div>
+    <span class="eyebrow">WELCOME TO MY PORTFOLIO</span>
+
+    <h1>
+        Hi, I'm <span>Charan.</span><br>
+        Computer Science Student.
+    </h1>
+
+    <p class="hero-description">
+        I'm a Computer Science and Engineering undergraduate
+        at VIT-AP University, interested in software development,
+        programming and solving real-world problems through technology.
+        I enjoy learning new concepts and building practical projects.
+    </p>
+
+    <div class="buttons">
+        <a href="#projects" class="btn btn-primary">
+            Explore Projects →
+        </a>
+
+        <a href="#contact" class="btn btn-outline">
+            Connect With Me
+        </a>
+    </div>
+</div>
+
+<div class="profile">
+    <div class="avatar">C</div>
+    <h2>Charan</h2>
+    <p>B.Tech Computer Science & Engineering</p>
+    <span class="profile-label">VIT-AP University | 2024–2028</span>
+</div>
+
+</div>
+</section>
+
+<!-- ABOUT -->
+<section id="about" class="alternate">
+<div class="container reveal">
+
+<div class="section-heading">
+    <span>INTRODUCTION</span>
+    <h2>About Me</h2>
+    <p>My academic journey and technical interests.</p>
+</div>
+
+<div class="about-grid">
+
+<div class="about-text">
+    <p>
+        I am a Third-year B.Tech Computer Science and Engineering
+        student at VIT-AP University. I have a strong interest in
+        computer science, programming and software development.
+    </p>
+
+    <p>
+        I work with programming languages such as C, C++, Java
+        and Python, and continuously strengthen my understanding
+        of programming fundamentals, object-oriented programming
+        and problem-solving.
+    </p>
+
+    <p>
+        I have worked on academic projects involving facial
+        recognition-based access control, IoT-based waste
+        segregation and smart classroom scheduling.
+    </p>
+
+    <p>
+        I believe in continuous learning, practical implementation
+        and improving my technical abilities through hands-on work.
+    </p>
+</div>
+
+<div class="facts">
+
+    <div class="fact">
+        <small>Degree</small>
+        <strong>B.Tech CSE</strong>
+    </div>
+
+    <div class="fact">
+        <small>University</small>
+        <strong>VIT-AP</strong>
+    </div>
+
+    <div class="fact">
+        <small>CGPA</small>
+        <strong>8.93 / 10</strong>
+    </div>
+
+    <div class="fact">
+        <small>Academic Year</small>
+        <strong>Third Year</strong>
+    </div>
+
+    <div class="fact">
+        <small>Graduation</small>
+        <strong>2028</strong>
+    </div>
+
+    <div class="fact">
+        <small>Field</small>
+        <strong>Computer Science</strong>
+    </div>
+
+</div>
+</div>
+</div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+<div class="container reveal">
+
+<div class="section-heading">
+    <span>TECHNICAL EXPERTISE</span>
+    <h2>My Skills</h2>
+    <p>Programming languages and technologies I have worked with.</p>
+</div>
+
+<div class="skills-grid">
+
+    <div class="skill">
+        <div class="skill-icon">C</div>
+        <h3>C Programming</h3>
+        <p>Programming fundamentals and logic building.</p>
+    </div>
+
+    <div class="skill">
+        <div class="skill-icon">C++</div>
+        <h3>C++</h3>
+        <p>Programming concepts and problem-solving.</p>
+    </div>
+
+    <div class="skill">
+        <div class="skill-icon">Java</div>
+        <h3>Java</h3>
+        <p>Object-oriented programming and DSA learning.</p>
+    </div>
+
+    <div class="skill">
+        <div class="skill-icon">Py</div>
+        <h3>Python</h3>
+        <p>Programming and project implementation.</p>
+    </div>
+
+    <div class="skill">
+        <div class="skill-icon">IoT</div>
+        <h3>IoT Development</h3>
+        <p>Working with sensors and microcontrollers.</p>
+    </div>
+
+    <div class="skill">
+        <div class="skill-icon">CV</div>
+        <h3>Computer Vision</h3>
+        <p>OpenCV and facial recognition project experience.</p>
+    </div>
+
+    <div class="skill">
+        <div class="skill-icon">DB</div>
+        <h3>Problem Solving</h3>
+        <p>Algorithmic thinking and programming logic.</p>
+    </div>
+
+    <div class="skill">
+        <div class="skill-icon">DEV</div>
+        <h3>Development</h3>
+        <p>Building practical academic projects.</p>
+    </div>
+
+</div>
+</div>
+</section>
+
+<!-- EDUCATION -->
+<section id="education" class="alternate">
+<div class="container reveal">
+
+<div class="section-heading">
+    <span>ACADEMICS</span>
+    <h2>Education</h2>
+</div>
+
+<div class="education-card">
+    <h3>Bachelor of Technology in Computer Science and Engineering</h3>
+
+    <div class="university">VIT-AP University</div>
+
+    <p>2024 – 2028 | Undergraduate Programme</p>
+
+    <div class="education-tags">
+        <span>CGPA: 8.93 / 10</span>
+        <span>Third Year</span>
+        <span>CSE Core</span>
+    </div>
+</div>
+
+</div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+<div class="container reveal">
+
+<div class="section-heading">
+    <span>MY WORK</span>
+    <h2>Academic Projects</h2>
+    <p>Practical applications of computer science and engineering.</p>
+</div>
+
+<div class="projects-grid">
+
+    <article class="project">
+        <div class="project-number">PROJECT 01</div>
+
+        <h3>FaceID Access Control</h3>
+
+        <p>
+            A contactless facial recognition-based access control
+            system built using Raspberry Pi. The system captures
+            facial images, processes facial features and controls
+            a door access mechanism through a relay and solenoid lock.
+        </p>
+
+        <div class="tech">
+            <span>Python</span>
+            <span>OpenCV</span>
+            <span>FaceNet</span>
+            <span>TensorFlow</span>
+            <span>Raspberry Pi</span>
+            <span>GPIO</span>
+        </div>
+    </article>
+
+    <article class="project">
+        <div class="project-number">PROJECT 02</div>
+
+        <h3>AI-Based Smart Waste Classification & Segregation</h3>
+
+        <p>
+            An engineering project focused on smart waste
+            classification and automated segregation.
+            The prototype uses a multi-bin arrangement,
+            sensors and servo-based mechanisms to support
+            efficient waste management.
+        </p>
+
+        <div class="tech">
+            <span>ESP32</span>
+            <span>Arduino</span>
+            <span>Ultrasonic Sensors</span>
+            <span>Servo Motor</span>
+            <span>IoT</span>
+        </div>
+    </article>
+
+    <article class="project">
+        <div class="project-number">PROJECT 03</div>
+
+        <h3>Smart Classroom & Timetable Scheduler</h3>
+
+        <p>
+            An interdisciplinary engineering project designed
+            to improve classroom allocation and timetable
+            scheduling. The project focuses on efficient
+            scheduling and classroom resource utilization.
+        </p>
+
+        <div class="tech">
+            <span>Scheduling</span>
+            <span>Algorithms</span>
+            <span>Problem Solving</span>
+            <span>Software Development</span>
+        </div>
+    </article>
+
+</div>
+</div>
+</section>
+
+<!-- INTERESTS -->
+<section class="alternate">
+<div class="container reveal">
+
+<div class="section-heading">
+    <span>BEYOND THE CLASSROOM</span>
+    <h2>Areas of Interest</h2>
+    <p>Technical areas I enjoy exploring and learning.</p>
+</div>
+
+<div class="interests">
+    <div class="interest">Software Development</div>
+    <div class="interest">Data Structures & Algorithms</div>
+    <div class="interest">Problem Solving</div>
+    <div class="interest">Object-Oriented Programming</div>
+    <div class="interest">Artificial Intelligence</div>
+    <div class="interest">Internet of Things</div>
+    <div class="interest">Computer Science</div>
+</div>
+
+</div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+<div class="container reveal">
+
+<div class="contact-box">
+    <h2>Let's Connect.</h2>
+
+    <p>
+        Interested in technology, collaboration and building
+        meaningful projects. Feel free to explore my GitHub profile.
+    </p>
+
+    <a href="https://github.com/charan-dev31"
+       target="_blank"
+       rel="noopener noreferrer"
+       class="btn">
+       Visit My GitHub ↗
+    </a>
+</div>
+
+</div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+<div class="container">
+    © <span id="year"></span> Charan.
+    Designed and developed with care.
+</div>
+</footer>
+
+<script>
+document.getElementById("year").textContent =
+    new Date().getFullYear();
+
+const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+        if(entry.isIntersecting) {
+            entry.target.classList.add("visible");
+            observer.unobserve(entry.target);
+        }
+    });
+}, {threshold: 0.12});
+
+document.querySelectorAll(".reveal").forEach(element => {
+    observer.observe(element);
+});
+</script>
+
 </body>
 </html>
